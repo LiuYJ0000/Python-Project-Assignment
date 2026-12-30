@@ -1,0 +1,9 @@
+﻿feature,coefficient
+MedInc,0.8381
+HouseAge,0.1171
+AveRooms,-0.2989
+AveBedrms,0.3341
+Population,-0.005
+AveOccup,-0.0462
+Latitude,-0.8913
+Longitude,-0.8618

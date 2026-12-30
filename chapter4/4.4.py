@@ -1,22 +1,47 @@
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv("data.csv")
+DATA_PATH = Path(__file__).resolve().parent/"tables"/"data.csv"
+df = pd.read_csv(DATA_PATH)
+OUT = Path(__file__).resolve().parent / "images"
+OUT.mkdir(exist_ok=True)
 
-plt.scatter(df["age"],df["score"])
-plt.xlabel("age")
-plt.ylabel("score")
-plt.title("scatter plot")
-plt.show()
+def scatter(df):
+    fig, ax = plt.subplots(figsize=(6, 4)) 
+    ax.scatter(df["age"],df["score"])
+    ax.set(
+        xlabel = "age",
+        ylabel = "score",
+        title = "scatter plot"
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "data_scatter.png", dpi=150)
+    plt.close(fig)
+scatter(df)
 
-plt.hist(df["score"],bins=10)
-plt.xlabel("score")
-plt.ylabel("frequency")
-plt.title("histogram")
-plt.show()
+def histogram(df):
+    fig, ax = plt.subplots(figsize=(6, 4)) 
+    ax.hist(df["score"],bins=10)
+    ax.set(
+        xlabel = "score",
+        ylabel = "frequency",
+        title = "histogram"
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "data_histogram.png", dpi=150)
+    plt.close(fig)
+histogram(df)
 
-plt.plot(df["age"],df["score"])
-plt.xlabel("age")
-plt.ylabel("score")
-plt.title("line graph")
-plt.show()
+def line(df):
+    fig, ax = plt.subplots(figsize=(6, 4)) 
+    ax.plot(df["age"],df["score"])
+    ax.set(
+        xlabel = "age",
+        ylabel = "score",
+        title = "line graph"
+    )
+    fig.tight_layout()
+    fig.savefig(OUT / "data_line.png", dpi=150)
+    plt.close(fig)
+line(df)

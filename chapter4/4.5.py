@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.datasets import load_iris
@@ -16,7 +17,7 @@ print(df.isnull().sum())
 #basic statistics
 stat =  df.groupby("species").agg(["max","min","std","median","mean"]).round(2)
 stat.to_csv(
-    "iris_stats.csv",     
+    Path(__file__).resolve().parent / "tables" / "iris_stats.csv",     
     index=True,            
     encoding="utf-8-sig"
 )
@@ -28,41 +29,62 @@ stat.to_csv(
 #with open(md_filename, "w", encoding="utf-8") as f:
 #    f.write(md_table)
 
+OUT = Path(__file__).resolve().parent / "images"
+OUT.mkdir(exist_ok=True)
+
 species_styles = {
-    "setosa" : ("tab:red"),
-    "versicolor" : ("tab:orange"),
-    "virginica" : ("tab:blue")
+    "setosa" : "tab:red",
+    "versicolor" : "tab:orange",
+    "virginica" : "tab:blue"
 }
 
 #scatter plot
-for sp,color in species_styles.items():
-    sub = df[df["species"] == sp] #current subject
-    plt.scatter(
-       sub["sepal length (cm)"],
-       sub["petal length (cm)"],
-       c = color,
-       label = sp
-    )
-plt.xlabel("sepal length (cm)")
-plt.ylabel("petal length (cm)")
-plt.title("scatter plot of sepal length vs. petal length")
-plt.legend(title="Species")
-plt.show()
-    
+def plot_iris_scatter(df):
+    fig, ax = plt.subplots(figsize=(6, 4))
+    # for species, group in df.groupby("species"):
+        # ax.scatter(group["sepal length (cm)"],
+        #        group["petal length (cm)"],
+        #        label=species, alpha=0.7)
+    # keep consistent with the report 
+    for sp,color in species_styles.items():
+        sub = df[df["species"] == sp]
+        ax.scatter(
+        sub["sepal length (cm)"],
+        sub["petal length (cm)"],
+        label=sp, c = color)
+    ax.set(xlabel="sepal length (cm)", 
+           ylabel="petal length (cm)",
+           title = "scatter plot of sepal length vs. petal length")
+    ax.legend(title="Species")
+    fig.tight_layout()
+    fig.savefig(OUT / "iris_scatter.png", dpi=150)
+    plt.close(fig)
+
+plot_iris_scatter(df)
+
 #histogram
-for sp,color in species_styles.items():
-    petal_len = df.loc[df["species"] == sp , "petal length (cm)"]
-    plt.hist(
-        petal_len,
-        bins = 15,
-        color = color,
-        alpha = 0.6,
-        label = sp,
-        edgecolor = "black",
-        linewidth = 0.5
-    )
-plt.xlabel("petal length (cm)")
-plt.ylabel("frequency")
-plt.title("distribution of petal length")
-plt.legend(title="Species")
-plt.show()
+def plot_iris_histogram(df):
+    fig, ax = plt.subplots(figsize=(6, 4)) 
+    # for species, group in df.groupby("species"):
+        # ax.hist(group["petal length (cm)"],
+        #        label=species, alpha=0.6, bins = 15, edgecolor = "black")
+    # keep consistent with the report 
+    for sp,color in species_styles.items():
+        petal_len = df.loc[df["species"] == sp , "petal length (cm)"]
+        ax.hist(petal_len, 
+                bins = 15, 
+                color = color, 
+                alpha = 0.6,
+                label = sp,
+                edgecolor = "black",
+                linewidth = 0.5
+                )
+    ax.set(xlabel="petal length (cm)", 
+           ylabel="frequency",
+           title = "distribution of petal length")
+    ax.legend(title="Species")
+    fig.tight_layout()
+    fig.savefig(OUT / "iris_petal_hist.png", dpi=150)
+    plt.close(fig)
+
+plot_iris_histogram(df)
