@@ -31,6 +31,7 @@ x_train, x_val, y_train, y_val = train_test_split( # train and validation data s
     stratify=y_temp, 
     random_state=42)
 
+
 # training
 Logistic = make_pipeline(StandardScaler(),LogisticRegression(max_iter=2000 , random_state=42))
 logistic = Logistic.fit(x_train, y_train)

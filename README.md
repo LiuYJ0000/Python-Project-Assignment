@@ -22,6 +22,7 @@ chapter4/images/:Visualization of Iris Data
 chapter5/tables/: Regression Results
 chapter6/tables/:Accuracy
 
+
 ## Reproducibility
 random_state=42; split=70/15/15
 
