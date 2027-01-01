@@ -12,6 +12,7 @@ python chapter4/4.1.py
 python chapter4/4.4.py
 python chapter4/4.5.py
 python chapter5/5.1.py
+python chapter6/6.1.py
 
 ## Data and outputs
 chapter4/tables/data.csv: Sample Input Data
@@ -19,6 +20,7 @@ chapter4/tables/iris_stats.csv:Basic Statistics of Iris Data
 chapter4/images/:Visualization of Sample Input Data
 chapter4/images/:Visualization of Iris Data
 chapter5/tables/: Regression Results
+chapter6/tables/:Accuracy
 
 ## Reproducibility
 random_state=42; split=70/15/15
