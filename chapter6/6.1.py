@@ -39,18 +39,6 @@ Tree  = DecisionTreeClassifier(max_depth=4, random_state=42)
 Tree.fit(x_train, y_train)
 # print("tree depth:", Tree.get_depth,
 #       "tree leaves:", Tree.get_n_leaves)
-
-
-Forest = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
-Forest.fit(x_train, y_train)
-# print("forest predict:",Forest.predict(x_val[:5]))
-
-# assignment
-# def accuracy(tree_depth,forest_esti):
-Tree  = DecisionTreeClassifier(max_depth=4, random_state=42)
-Tree.fit(x_train, y_train)
-# print("tree depth:", Tree.get_depth,
-#       "tree leaves:", Tree.get_n_leaves)
 Forest = RandomForestClassifier(n_estimators=100, max_depth=5, random_state=42)
 Forest.fit(x_train, y_train)
 # print("forest predict:",Forest.predict(x_val[:5]))
